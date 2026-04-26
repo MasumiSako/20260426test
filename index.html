@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>文字数カウンター</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif;
+      background: #f0f4f8;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.10);
+      width: 100%;
+      max-width: 640px;
+      padding: 36px 32px 32px;
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1a202c;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      color: #718096;
+      margin-bottom: 24px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 200px;
+      border: 2px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: #2d3748;
+      resize: vertical;
+      transition: border-color 0.2s;
+      outline: none;
+      line-height: 1.6;
+    }
+
+    textarea:focus {
+      border-color: #667eea;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .stat-box {
+      background: #f7fafc;
+      border-radius: 10px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: #718096;
+      margin-bottom: 6px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #667eea;
+      line-height: 1;
+    }
+
+    .stat-box.highlight .stat-value {
+      color: #48bb78;
+    }
+
+    .clear-btn {
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      background: #667eea;
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-family: inherit;
+    }
+
+    .clear-btn:hover {
+      background: #5a67d8;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>文字数カウンター</h1>
+    <p class="subtitle">テキストを入力すると、リアルタイムで文字数を数えます。</p>
+
+    <textarea id="input" placeholder="ここに文字を入力してください…"></textarea>
+
+    <div class="stats">
+      <div class="stat-box">
+        <div class="stat-label">総文字数</div>
+        <div class="stat-value" id="totalChars">0</div>
+      </div>
+      <div class="stat-box highlight">
+        <div class="stat-label">スペースなし文字数</div>
+        <div class="stat-value" id="noSpaceChars">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">行数</div>
+        <div class="stat-value" id="lineCount">0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">単語数</div>
+        <div class="stat-value" id="wordCount">0</div>
+      </div>
+    </div>
+
+    <button class="clear-btn" onclick="clearText()">クリア</button>
+  </div>
+
+  <script>
+    const input = document.getElementById('input');
+
+    input.addEventListener('input', update);
+
+    function update() {
+      const text = input.value;
+
+      document.getElementById('totalChars').textContent = text.length;
+      document.getElementById('noSpaceChars').textContent = text.replace(/\s/g, '').length;
+      document.getElementById('lineCount').textContent = text === '' ? 0 : text.split('\n').length;
+
+      const words = text.trim().split(/[\s　]+/).filter(w => w.length > 0);
+      document.getElementById('wordCount').textContent = words.length;
+    }
+
+    function clearText() {
+      input.value = '';
+      update();
+      input.focus();
+    }
+  </script>
+</body>
+</html>
